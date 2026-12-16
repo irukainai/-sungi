@@ -14,14 +14,14 @@
 --min:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--min);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--min);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 /* ---------- hero ---------- */
 .hero{position:relative;height:92svh;min-height:620px;max-height:1100px;overflow:hidden;isolation:isolate;background:var(--bg)}
 #sky{position:absolute;inset:-2%;width:104%;height:104%;display:block;z-index:-3;touch-action:pan-y;cursor:pointer;filter:blur(7px) saturate(1.15)}
 #mote{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;mix-blend-mode:screen}
 .hero{background:radial-gradient(55% 50% at 28% 30%,#1b1a33,transparent 70%),radial-gradient(50% 40% at 85% 75%,#1a1224,transparent 70%),#07080d!important}
-#sky{mix-blend-mode:screen}
+#sky{mix-blend-mode:screen;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;outline:none}
 .moon{position:absolute;z-index:-4;left:clamp(40px,17vw,280px);top:clamp(70px,13vh,150px);width:clamp(150px,27vmin,300px);aspect-ratio:1;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle at 36% 34%,#fffaf0 0,#f7eedd 45%,#eadcc4 72%,#d9c8ad 100%);opacity:.9;
  filter:blur(7px);box-shadow:0 0 70px 24px rgba(255,244,222,.42),0 0 190px 80px rgba(236,222,255,.2),0 0 380px 170px rgba(180,170,255,.09);animation:breathe 9s ease-in-out infinite;transform:translate(var(--mx,0),var(--my,0))}
@@ -152,11 +152,11 @@ const seeded=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Mat
 function Mist(cv,o){
  const g=cv.getContext('2d');
  const rnd=o.rand||Math.random;
- let w=1,h=1,s=1,dpr=1,N=0,X,Y,PX,PY,VX,VY,L,M,C;
+ let act=0,w=1,h=1,s=1,dpr=1,N=0,X,Y,PX,PY,VX,VY,L,M,C;
  const vort=[],slashes=[];let fc=0;
- const alloc=n=>{N=n;X=new Float32Array(n);Y=new Float32Array(n);PX=new Float32Array(n);PY=new Float32Array(n);VX=new Float32Array(n);VY=new Float32Array(n);L=new Float32Array(n);M=new Float32Array(n);C=new Uint8Array(n);
+ const alloc=n=>{N=n;act=n;X=new Float32Array(n);Y=new Float32Array(n);PX=new Float32Array(n);PY=new Float32Array(n);VX=new Float32Array(n);VY=new Float32Array(n);L=new Float32Array(n);M=new Float32Array(n);C=new Uint8Array(n);
   for(let i=0;i<n;i++){amb(i);L[i]=rnd()*M[i]}};
- const amb=i=>{X[i]=PX[i]=rnd()*w;Y[i]=PY[i]=rnd()*h;VX[i]=VY[i]=0;M[i]=L[i]=2+rnd()*4;const q=X[i]/w+(rnd()-.5)*.5;C[i]=rnd()<.22?3:q<.38?0:q<.7?1:2};
+ const amb=i=>{X[i]=PX[i]=rnd()*w;Y[i]=PY[i]=rnd()*h;VX[i]=VY[i]=0;M[i]=L[i]=3+rnd()*5;const q=X[i]/w+(rnd()-.5)*.5;C[i]=rnd()<.22?3:q<.38?0:q<.7?1:2};
  const put=(i,x,y,vx,vy,life,c)=>{X[i]=PX[i]=x;Y[i]=PY[i]=y;VX[i]=vx;VY[i]=vy;M[i]=L[i]=life;C[i]=c};
  let cur=0;const next=()=>{cur=(cur+1)%N;return cur};
  function size(W,H,D,n){w=W;h=H;dpr=D;s=Math.min(w,h);cv.width=Math.round(w*D);cv.height=Math.round(h*D);
@@ -174,11 +174,11 @@ function Mist(cv,o){
  const fixed=o.vortices||[];
  function step(dt,t){
   for(let j=vort.length-1;j>=0;j--){vort[j].life-=dt;if(vort[j].life<=0)vort.splice(j,1)}
-  const all=fixed.concat(vort);
-  for(let i=0;i<N;i++){
+  const all=fixed.map((v,j)=>({x:v.x+Math.sin(t*.09+j*2.1)*.09,y:v.y+Math.cos(t*.07+j*1.3)*.07,k:v.k*(1+.25*Math.sin(t*.13+j)),r:v.r})).concat(vort);
+  for(let i=0;i<act;i++){
    L[i]-=dt;if(L[i]<=0){amb(i);continue}
    const nx=X[i]/s,ny=Y[i]/s;
-   const a=Math.sin(nx*2.1+t*.13)+Math.cos(ny*2.6-t*.11)+Math.sin((nx-ny)*1.5+t*.07)*1.3;
+   const a=Math.sin(nx*2.1+t*.21)+Math.cos(ny*2.6-t*.17)+Math.sin((nx-ny)*1.5+t*.11)*1.3+Math.sin(nx*4.7-ny*3.3+t*.37)*.55+Math.cos((nx+ny)*6.1-t*.29)*.25;
    let fx=Math.cos(a)*.22+.14,fy=Math.sin(a)*.16;
    for(const v of all){const dx=nx-v.x,dy=ny-v.y,d2=dx*dx+dy*dy,e=Math.exp(-d2/(v.r*v.r))*v.k*(v.max?v.life/v.max:1),d=Math.sqrt(d2)+.12;
     fx+=(-dy/d)*e*.32-dx*e*.6;fy+=(dx/d)*e*.32-dy*e*.6}
@@ -194,16 +194,16 @@ function Mist(cv,o){
   g.lineCap='round';
   for(let c=0;c<4;c++)for(let b=0;b<3;b++){
    g.beginPath();let any=false;
-   for(let i=0;i<N;i++){if(C[i]!==c)continue;const f=Math.sin(Math.PI*L[i]/M[i]),bb=f<.34?0:f<.67?1:2;if(bb!==b)continue;
+   for(let i=0;i<act;i++){if(C[i]!==c)continue;const f=Math.sin(Math.PI*L[i]/M[i]),bb=f<.34?0:f<.67?1:2;if(bb!==b)continue;
     g.moveTo(PX[i],PY[i]);g.lineTo(X[i],Y[i]);any=true}
    if(!any)continue;
-   const al=[.12,.26,.45][b]*(c===3?1.5:1);
+   const al=[.09,.2,.36][b]*(c===3?1.5:1);
    g.strokeStyle=`rgba(${COL[c]},${Math.min(al*.16,.2)})`;g.lineWidth=c===3?9:6;g.stroke();
    g.strokeStyle=`rgba(${COL[c]},${Math.min(al,.85)})`;g.lineWidth=c===3?1.8:1.2;g.stroke();
   }
  }
  const tick=(dt,t,fade)=>{slashes.forEach(S=>S.t+=dt);step(dt,t);draw(fade)};
- return {size,slash,trail,tick,get w(){return w},get h(){return h},get s(){return s}};
+ return {setAct(k){act=Math.max(500,Math.min(N,Math.round(k)))},get act(){return act},get N(){return N},size,slash,trail,tick,get w(){return w},get h(){return h},get s(){return s}};
 }
 
 /* 表紙：同じ霞を種ちがいで */
@@ -230,7 +230,7 @@ const drawMotes=dt=>{const b=mc.getBoundingClientRect();while(motes.length<46)am
 const mist=Mist(cv,{onBloom:(x,y,big)=>{const a=cv.getBoundingClientRect(),b=mc.getBoundingClientRect(),X=x+a.left-b.left,Y=y+a.top-b.top;
  for(let i=0;i<(big?28:14);i++){const t=Math.random()*TAU,v=20+Math.random()*90;mote(X,Y,Math.cos(t)*v,Math.sin(t)*v-20,Math.random()<.25)}},vortices:[{x:.4,y:.42,k:1.1,r:.42},{x:1.1,y:1.25,k:-.9,r:.36}]});
 let lastUser=-1e9,nextAuto=1200;
-const fit=()=>{const b=cv.getBoundingClientRect(),n=Math.round(Math.max(700,Math.min(1900,b.width*b.height/450)));mist.size(b.width,b.height,Math.min(devicePixelRatio||1,1.5),n)};
+const fit=()=>{const b=cv.getBoundingClientRect(),n=Math.round(Math.max(1800,Math.min(4200,b.width*b.height/200)));mist.size(b.width,b.height,.7,n)};
 const skyRO=new ResizeObserver(fit);skyRO.observe(cv);fit();
 const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
 let down=false,lp=null,lt=0;
@@ -242,11 +242,12 @@ cv.addEventListener('pointermove',e=>{const q=pos(e),now=performance.now();
   if(down||e.pointerType==='mouse'&&Math.hypot(vx,vy)>500){mist.trail(q[0],q[1],vx,vy);lastUser=now}}
  lp=q;lt=now});
 let vis=true;const skyIO=new IntersectionObserver(es=>{vis=es[0].isIntersecting});skyIO.observe(cv);
-let prev=performance.now();const t0=prev;
+let prev=performance.now(),ft=.016,fn=0;const t0=prev;
 const loop=now=>{const dt=Math.min(.05,(now-prev)/1000);prev=now;
  if(vis&&!document.hidden){
   if(now-lastUser>5000&&now-t0>nextAuto){nextAuto=now-t0+4000+Math.random()*3500;mist.slash(mist.w*(.15+Math.random()*.55),mist.h*(.15+Math.random()*.5),Math.random()<.5)}
-  mist.tick(dt,(now-t0)/1000,.028);drawMotes(dt)}
+  mist.tick(dt,(now-t0)/1000,.028);drawMotes(dt);
+  ft=ft*.95+dt*.05;if(++fn%30===0){if(ft>.026)mist.setAct(mist.act*.8);else if(ft<.018&&mist.act<mist.N)mist.setAct(mist.act*1.1)}}
  requestAnimationFrame(loop)};
 if(still){for(let f=0;f<120;f++)mist.tick(1/60,f/60,.028);cv.addEventListener('pointerdown',()=>{let n=0;const go=()=>{mist.tick(1/60,n/60,.07);if(++n<90)requestAnimationFrame(go)};go()})}
 else{for(let f=0;f<90;f++)mist.tick(1/60,f/60,.028);requestAnimationFrame(loop)}
