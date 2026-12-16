@@ -80,6 +80,8 @@ nav button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .meta h3{margin:0;font:800 clamp(24px,2.5vw,28px)/1.35 var(--min)}
 .meta .go{font:700 15px/1 var(--min);color:var(--acc);white-space:nowrap;transition:transform .3s}
 .card:hover .go{transform:translateX(4px)}
+.stars{grid-column:1/-1;margin-top:6px;font-size:18px;letter-spacing:.14em;line-height:1;color:#f4e2b0;text-shadow:0 0 10px rgba(255,226,160,.45)}
+.stars s{text-decoration:none;color:rgba(239,234,226,.16);text-shadow:none}
 .meta p{grid-column:1/-1;margin:6px 0 0;color:var(--sub);font-size:15px;line-height:1.75}
 .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:13px;line-height:1;padding:6px 11px;border:1px solid rgba(239,234,226,.35);border-radius:99px}
@@ -117,16 +119,16 @@ footer b{font:800 22px/1 var(--min);color:var(--ink);letter-spacing:.08em}
 /* ===== 作品データ：新しい作品はここに1行足すだけ =====
    id: thumbs/ の画像名 / ic: アイコンの拡張子（なければ空、k の一文字を表示） */
 const W=[
- {id:'monopoly',ic:'png',t:'PIGMENT MONOPOLY',k:'色',u:'https://irukainai.github.io/seikei/monopoly/',d:'無機化合物の色がテーマのモノポリー型ボードゲーム。沈殿とイオンの色を、遊びながら覚える。',g:['化学','遊び']},
- {id:'sugar',ic:'png',t:'シュガーラボ',k:'糖',u:'https://irukainai.github.io/seikei/monopoly/sugar/',d:'3Dの分子模型を組み立てて、糖やポリマーの構造をつくる実験室。電子雲モードで分子をぐるぐる回せる。',g:['化学','遊び']},
- {id:'kagaku',ic:'',t:'阪大化学 暗記マップ',k:'化',u:'https://irukainai.github.io/-sungi/kagaku/',d:'入試化学の暗記事項を、有機・高分子・無機・理論の4分野で一望できる暗記マップ。',g:['化学']},
- {id:'chobun',ic:'png',t:'長文 ∞ MUGEN',k:'長',u:'https://irukainai.github.io/seikei/chobun/',d:'共通テストから阪大レベルまで、英語長文を終わりなく読み続ける。要約チェック・全訳・重要語つき。',g:['英語']},
- {id:'eisakubun',ic:'svg',t:'英作文 NEON',k:'英',u:'https://irukainai.github.io/seikei/eisakubun/',d:'英作文を解いてスコアで確かめる。マスターした問題と連続日数が積み上がっていく。',g:['英語']},
- {id:'kobun',ic:'png',t:'古文単語 御前問答',k:'古',u:'https://irukainai.github.io/seikei/kobun/',d:'貴族と話して覚える古文単語。正解を重ねて位を上げ、ランキングにも挑める。',g:['古文']},
- {id:'koumin',ic:'png',t:'共テ公民',k:'公',u:'https://irukainai.github.io/seikei/',d:'公民の科目を切り替えて演習できる共通テスト対策。覚えたことを取りこぼさない。',g:['公共']},
- {id:'ishin',ic:'png',t:'医進代ゼミパック',k:'医',u:'https://irukainai.github.io/seikei/ishin/',d:'合言葉ひとつでログインして使う学習パック。',g:['総合']},
- {id:'asa',ic:'png',t:'6時の約束',k:'暁',u:'https://irukainai.github.io/seikei/asa/',d:'朝4時から6時の間だけ押せる目覚めボタン。押せた日が連続記録になる。',g:['暮らし']},
- {id:'karaoke',ic:'png',t:'ベランダ教カラオケ',k:'歌',u:'https://irukainai.github.io/seikei/karaoke/',d:'夜の花火を見上げるカラオケ。映像の上に音程バーと歌詞が浮かぶ、映画館のスクリーンのような画面。',g:['遊び']},
+ {id:'monopoly',r:5,ic:'png',t:'PIGMENT MONOPOLY',k:'色',u:'https://irukainai.github.io/seikei/monopoly/',d:'無機化合物の色がテーマのモノポリー型ボードゲーム。沈殿とイオンの色を、遊びながら覚える。',g:['化学','遊び']},
+ {id:'sugar',r:4,ic:'png',t:'シュガーラボ',k:'糖',u:'https://irukainai.github.io/seikei/monopoly/sugar/',d:'3Dの分子模型を組み立てて、糖やポリマーの構造をつくる実験室。電子雲モードで分子をぐるぐる回せる。',g:['化学','遊び']},
+ {id:'kagaku',r:3,ic:'',t:'阪大化学 暗記マップ',k:'化',u:'https://irukainai.github.io/-sungi/kagaku/',d:'入試化学の暗記事項を、有機・高分子・無機・理論の4分野で一望できる暗記マップ。',g:['化学']},
+ {id:'chobun',r:2,ic:'png',t:'長文 ∞ MUGEN',k:'長',u:'https://irukainai.github.io/seikei/chobun/',d:'共通テストから阪大レベルまで、英語長文を終わりなく読み続ける。要約チェック・全訳・重要語つき。',g:['英語']},
+ {id:'eisakubun',r:1,ic:'svg',t:'英作文 NEON',k:'英',u:'https://irukainai.github.io/seikei/eisakubun/',d:'英作文を解いてスコアで確かめる。マスターした問題と連続日数が積み上がっていく。',g:['英語']},
+ {id:'kobun',r:5,ic:'png',t:'古文単語 御前問答',k:'古',u:'https://irukainai.github.io/seikei/kobun/',d:'貴族と話して覚える古文単語。正解を重ねて位を上げ、ランキングにも挑める。',g:['古文']},
+ {id:'koumin',r:5,ic:'png',t:'共テ公民',k:'公',u:'https://irukainai.github.io/seikei/',d:'公民の科目を切り替えて演習できる共通テスト対策。覚えたことを取りこぼさない。',g:['公共']},
+ {id:'ishin',r:1,ic:'png',t:'医進代ゼミパック',k:'医',u:'https://irukainai.github.io/seikei/ishin/',d:'合言葉ひとつでログインして使う学習パック。',g:['総合']},
+ {id:'asa',r:4,ic:'png',t:'6時の約束',k:'暁',u:'https://irukainai.github.io/seikei/asa/',d:'朝4時から6時の間だけ押せる目覚めボタン。押せた日が連続記録になる。',g:['暮らし']},
+ {id:'karaoke',r:1,ic:'png',t:'ベランダ教カラオケ',k:'歌',u:'https://irukainai.github.io/seikei/karaoke/',d:'夜の花火を見上げるカラオケ。映像の上に音程バーと歌詞が浮かぶ、映画館のスクリーンのような画面。',g:['遊び']},
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,7 +136,7 @@ const grid=document.getElementById('grid'),nav=document.getElementById('nav'),co
 document.getElementById('lead').textContent=`ブラウザで開ける${W.length}の作品`;
 grid.innerHTML=W.map(w=>`<a class="card" href="${esc(w.u)}" data-g="${esc(w.g.join(' '))}">
  <div class="ph"><img src="thumbs/${esc(w.id)}.jpg" alt="" loading="lazy"><span class="ic">${w.ic?`<img src="thumbs/${esc(w.id)}-icon.${esc(w.ic)}" alt="">`:`<i>${esc(w.k)}</i>`}</span></div>
- <div class="meta"><h3>${esc(w.t)}</h3><span class="go">開く →</span><p>${esc(w.d)}</p>
+ <div class="meta"><h3>${esc(w.t)}</h3><span class="go">開く →</span><div class="stars" role="img" aria-label="評価 ${w.r} / 5">${'★'.repeat(w.r)}<s>${'★'.repeat(5-w.r)}</s></div><p>${esc(w.d)}</p>
  <div class="tags">${w.g.map(g=>`<span>${esc(g)}</span>`).join('')}</div></div></a>`).join('');
 const cards=[...grid.children];
 const cats=['すべて','化学','英語','古文','公共','総合','遊び','暮らし'];
