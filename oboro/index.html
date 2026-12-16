@@ -42,7 +42,7 @@ a{color:inherit}
 .ttl span{display:inline-block;opacity:0;filter:blur(20px);transform:translateX(.15em);animation:rise 1.8s cubic-bezier(.2,.8,.2,1) forwards}
 .ttl span:nth-child(2){animation-delay:.25s}.ttl span:nth-child(3){animation-delay:.5s}
 .ttl ruby{ruby-position:over}
-.ttl rt{font:500 clamp(15px,2.3vh,24px)/1 var(--min);letter-spacing:.32em;color:var(--sub);opacity:.9;padding-left:.5em;text-shadow:0 0 14px rgba(255,240,220,.25)}
+.ttl rt{font:600 clamp(24px,4vh,42px)/1 var(--min);letter-spacing:.2em;color:var(--sub);opacity:.9;padding-left:.5em;text-shadow:0 0 14px rgba(255,240,220,.25)}
 @keyframes rise{to{opacity:1;filter:blur(0);transform:none}}
 .foot{position:absolute;left:clamp(28px,5vw,80px);right:clamp(28px,5vw,80px);bottom:clamp(30px,6vh,72px)}
 .foot hr{border:0;border-top:1.5px solid var(--line);margin:0 0 14px}
@@ -117,7 +117,6 @@ footer b{font:800 22px/1 var(--min);color:var(--ink);letter-spacing:.08em}
 /* ===== 作品データ：新しい作品はここに1行足すだけ =====
    id: thumbs/ の画像名 / ic: アイコンの拡張子（なければ空、k の一文字を表示） */
 const W=[
- {id:'karaoke',ic:'png',t:'ベランダ教カラオケ',k:'歌',u:'https://irukainai.github.io/seikei/karaoke/',d:'夜の花火を見上げるカラオケ。映像の上に音程バーと歌詞が浮かぶ、映画館のスクリーンのような画面。',g:['遊び']},
  {id:'monopoly',ic:'png',t:'PIGMENT MONOPOLY',k:'色',u:'https://irukainai.github.io/seikei/monopoly/',d:'無機化合物の色がテーマのモノポリー型ボードゲーム。沈殿とイオンの色を、遊びながら覚える。',g:['化学','遊び']},
  {id:'sugar',ic:'',t:'シュガーラボ',k:'糖',u:'https://irukainai.github.io/seikei/monopoly/sugar/',d:'3Dの分子模型を組み立てて、糖やオキソ酸の構造をつくる実験室ゲーム。',g:['化学','遊び']},
  {id:'kagaku',ic:'',t:'阪大化学 暗記マップ',k:'化',u:'https://irukainai.github.io/-sungi/kagaku/',d:'入試化学の暗記事項を、有機・高分子・無機・理論の4分野で一望できる暗記マップ。',g:['化学']},
@@ -127,6 +126,7 @@ const W=[
  {id:'koumin',ic:'png',t:'共テ公民',k:'公',u:'https://irukainai.github.io/seikei/',d:'公民の科目を切り替えて演習できる共通テスト対策。覚えたことを取りこぼさない。',g:['公共']},
  {id:'ishin',ic:'png',t:'医進代ゼミパック',k:'医',u:'https://irukainai.github.io/seikei/ishin/',d:'合言葉ひとつでログインして使う学習パック。',g:['総合']},
  {id:'asa',ic:'png',t:'6時の約束',k:'暁',u:'https://irukainai.github.io/seikei/asa/',d:'朝4時から6時の間だけ押せる目覚めボタン。押せた日が連続記録になる。',g:['暮らし']},
+ {id:'karaoke',ic:'png',t:'ベランダ教カラオケ',k:'歌',u:'https://irukainai.github.io/seikei/karaoke/',d:'夜の花火を見上げるカラオケ。映像の上に音程バーと歌詞が浮かぶ、映画館のスクリーンのような画面。',g:['遊び']},
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
