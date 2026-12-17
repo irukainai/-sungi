@@ -137,7 +137,7 @@ const W=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid'),nav=document.getElementById('nav'),count=document.getElementById('count');
 document.getElementById('lead').textContent=`ブラウザで開ける${W.length}の作品`;
-grid.innerHTML=W.map(w=>`<a class="card" href="${esc(w.u)}" data-g="${esc([...w.g,...(w.r===5?['おすすめ']:[])].join(' '))}">
+grid.innerHTML=W.map(w=>`<a class="card" href="${esc(w.u)}" data-g="${esc([...w.g,...(w.r>=4?['おすすめ']:[])].join(' '))}">
  <div class="ph"><img src="thumbs/${esc(w.id)}.jpg" alt="" loading="lazy"><span class="ic">${w.ic?`<img src="thumbs/${esc(w.id)}-icon.${esc(w.ic)}" alt="">`:`<i>${esc(w.k)}</i>`}</span></div>
  <div class="meta"><h3>${esc(w.t)}</h3><span class="go">開く →</span><div class="stars" role="img" aria-label="評価 ${w.r} / 5">${'★'.repeat(w.r)}<s>${'★'.repeat(5-w.r)}</s></div><p>${esc(w.d)}</p>
  <div class="tags">${w.g.map(g=>`<span>${esc(g)}</span>`).join('')}</div></div></a>`).join('');
